@@ -25,14 +25,14 @@ const experiences = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-24 bg-secondary-black/30 relative">
+    <section id="experience" className="py-16 sm:py-24 bg-secondary-black/30 relative overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16 text-center"
+          className="mb-10 sm:mb-16 text-center"
         >
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             Experience & <span className="text-neon-red">Achievements</span>
@@ -40,14 +40,14 @@ const Experience = () => {
           <div className="w-20 h-1 bg-neon-red rounded-full neon-glow mx-auto" />
         </motion.div>
 
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div className="max-w-4xl mx-auto space-y-8 relative">
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="relative pl-8 md:pl-0"
             >
               {/* Timeline Line for Mobile */}
@@ -63,7 +63,7 @@ const Experience = () => {
                 {/* Mobile Dot */}
                 <div className="md:hidden absolute left-[-5px] top-6 w-3 h-3 rounded-full bg-neon-red shadow-[0_0_10px_rgba(255,7,58,0.8)]" />
 
-                <div className="md:w-[45%] bg-gradient-to-b from-black via-[#0d0202] to-[#1a0505] border border-gray-text/10 p-6 rounded-2xl hover:border-neon-red/30 transition-colors duration-300">
+                <div className="md:w-[45%] bg-gradient-to-b from-black via-[#0d0202] to-[#1a0505] border border-gray-text/10 p-6 rounded-2xl hover:border-neon-red/30 transition-all duration-300 hover:-translate-y-1">
                   <span className="text-xs font-bold uppercase tracking-wider text-neon-red mb-2 block">{exp.date}</span>
                   <h3 className="text-xl font-bold text-white-text mb-3">{exp.title}</h3>
                   <p className="text-gray-text text-sm leading-relaxed">{exp.description}</p>
@@ -74,7 +74,7 @@ const Experience = () => {
             </motion.div>
           ))}
           {/* Vertical Line for Desktop */}
-          <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-[120px] bottom-0 w-px bg-gradient-to-b from-neon-red/50 via-gray-text/20 to-transparent -z-10" />
+          <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-6 bottom-6 w-px bg-gradient-to-b from-neon-red/50 via-gray-text/20 to-transparent -z-10" />
         </div>
       </div>
     </section>

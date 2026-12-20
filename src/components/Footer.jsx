@@ -1,8 +1,8 @@
 
 const Footer = () => {
   return (
-    <footer className="border-t border-gray-text/10 bg-rich-black py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+    <footer className="border-t border-gray-text/10 bg-rich-black py-6 sm:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
         <div className="text-gray-text text-sm">
           &copy; {new Date().getFullYear()} James Nobel. All rights reserved.
         </div>

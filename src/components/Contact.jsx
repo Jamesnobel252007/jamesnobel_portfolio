@@ -4,12 +4,12 @@ import { Mail, Globe, Code, Send } from 'lucide-react';
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-24 relative overflow-hidden ">
+    <section id="contact" className="py-16 sm:py-24 relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-neon-red/5 rounded-full blur-[150px] mix-blend-screen pointer-events-none" />
 
-      <div className=" max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-10 sm:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -46,14 +46,24 @@ const Contact = () => {
               Feel free to reach out across any of these platforms. I'm always excited to discuss new projects, creative ideas, or opportunities to be part of your visions.
             </p>
 
-            <div className="flex flex-col justify-center items-center gap-20 sm:flex-row gap-4">
-              <a href="https://www.linkedin.com/in/jamesnobel" className="flex items-center gap-4 text-gray-text hover:text-neon-red transition-colors group">
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-12">
+              <a
+                href="https://www.linkedin.com/in/jamesnobel"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 text-gray-text hover:text-neon-red transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] group"
+              >
                 <div className="w-12 h-12 rounded-full bg-secondary-black border border-gray-text/10 flex items-center justify-center group-hover:border-neon-red/50 group-hover:bg-neon-red/10 transition-all">
                   <Globe size={20} />
                 </div>
                 <span className="font-medium text-lg">LinkedIn</span>
               </a>
-              <a href="https://github.com/jamesnobel252007" className="flex items-center gap-4 text-gray-text hover:text-neon-red transition-colors group">
+              <a
+                href="https://github.com/jamesnobel252007"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 text-gray-text hover:text-neon-red transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] group"
+              >
                 <div className="w-12 h-12 rounded-full bg-secondary-black border border-gray-text/10 flex items-center justify-center group-hover:border-neon-red/50 group-hover:bg-neon-red/10 transition-all">
                   <Code size={20} />
                 </div>

@@ -11,9 +11,24 @@ export default function Splash({ onComplete }) {
   const textRef = useRef(null);
   const overlayRef = useRef(null);
 
+  const isDesktop =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(min-width: 768px)').matches;
+
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDesktop || prefersReducedMotion) {
+      if (onComplete) onComplete();
+      return;
+    }
+
     const video = videoRef.current;
-    if (!video) return;
+    if (!video) {
+      if (onComplete) onComplete();
+      return;
+    }
+
+    let hasExited = false;
 
     // 1. Split text for premium typewriter/reveal animation on mount
     const split = new SplitText(textRef.current, { type: 'chars' });
@@ -29,19 +44,12 @@ export default function Splash({ onComplete }) {
       ease: 'power3.out',
     });
 
-    // 2. Event listener tracking video progression physics
-    const handleTimeUpdate = () => {
-      // Trigger transition sequence exactly 0.8 seconds before video file terminates
-      const transitionThreshold = video.duration - 0.8;
-
-      if (video.currentTime >= transitionThreshold) {
-        // Remove listener immediately so timeline only instances once
-        video.removeEventListener('timeupdate', handleTimeUpdate);
-        executeExitSequence();
-      }
-    };
-
     const executeExitSequence = () => {
+      if (hasExited) return;
+      hasExited = true;
+      video.removeEventListener('timeupdate', handleTimeUpdate);
+      video.removeEventListener('ended', executeExitSequence);
+
       const tl = gsap.timeline({
         onComplete: () => {
           if (onComplete) onComplete(); // Unmount block callback
@@ -69,13 +77,32 @@ export default function Splash({ onComplete }) {
       }, '-=0.4');
     };
 
+    // 2. Event listener tracking video progression physics
+    const handleTimeUpdate = () => {
+      if (!Number.isFinite(video.duration)) return;
+      // Trigger transition sequence exactly 0.8 seconds before video file terminates
+      const transitionThreshold = video.duration - 0.8;
+
+      if (video.currentTime >= transitionThreshold) {
+        executeExitSequence();
+      }
+    };
+
     video.addEventListener('timeupdate', handleTimeUpdate);
+    video.addEventListener('ended', executeExitSequence);
+
+    // Safety fallback so portfolio is never stuck if autoplay is blocked or media fails
+    const fallbackTimer = window.setTimeout(executeExitSequence, 6500);
 
     return () => {
+      window.clearTimeout(fallbackTimer);
       video.removeEventListener('timeupdate', handleTimeUpdate);
+      video.removeEventListener('ended', executeExitSequence);
       split.revert();
     };
-  }, [onComplete]);
+  }, [isDesktop, onComplete]);
+
+  if (!isDesktop) return null;
 
   return (
     <section ref={sectionRef} className="relative w-full h-[100dvh] overflow-hidden bg-black select-none">
